@@ -1,0 +1,17 @@
+import java.io.*;
+import java.net.*;
+
+public class Server{
+  public static void main(String[] args) throws IOException {
+    int port = 5050;
+    System.out.println("Server başlatılıyor");
+
+    try{
+      ServerSocket serverSocket = new ServerSocket(port);
+      System.out.println("Dinliyorum");
+    }
+    catch{
+
+    }
+  }
+}
