@@ -11,10 +11,15 @@ public class Server{
       Socket socketOnay = serverSocket.accept(); 
       System.out.println("bir client bağlandı ");
       BufferedReader okuyucu = new BufferedReader(new InputStreamReader(socketOnay.getInputStream()));
+      PrintWriter yazici = new PrintWriter(
+        new BufferedWriter(new OutputStreamWriter(socketOnay.getOutputStream())),true
+      );
+    
+      String messagetoClient;
+      while ((messagetoClient = okuyucu.readLine()) != null){
+          System.out.println("gelen mesaj:"+messagetoClient);
+          yazici.println("Server aldı mesajı");
 
-      String messageClient;
-      while ((messageClient = okuyucu.readLine()) != null){
-          System.out.println("gelen mesaj:"+messageClient);
         }
 
       System.out.println("client ayrıldı");
