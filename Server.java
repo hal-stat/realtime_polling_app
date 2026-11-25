@@ -6,12 +6,10 @@ public class Server{
     int port = 5050;
     System.out.println("Server başlatılıyor");
 
-    try{
-      ServerSocket serverSocket = new ServerSocket(port);
+    try(ServerSocket serverSocket = new ServerSocket(port)){
       System.out.println("Dinliyorum");
-    }
-    catch{
-
+      Socket socketOnay = serverSocket.accept(); 
+      System.out.println("bir client bağlandı ");
     }
   }
 }
