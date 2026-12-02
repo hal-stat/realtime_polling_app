@@ -1,5 +1,6 @@
 import java.io.*;
 import java.net.*;
+import java.util.*;
 
 
 public class Client {
@@ -15,12 +16,35 @@ public class Client {
       PrintWriter yazici = new PrintWriter(
         new BufferedWriter(new OutputStreamWriter(clientSocket.getOutputStream())),true);
     
-    yazici.println("merhaba server");
+    Thread dinleyici = new Thread(() -> {
+      try{
+        String messagefromServer;
+        while((messagefromServer =okuyucu
+          .readLine()) != null){
+          System.out.println("serverdan gelen mesaj"+messagefromServer);
+        }
+      }
+      catch(IOException e){
+        System.out.println("Bağlantı kesildi:"+e.getMessage());
+      }
+      
+    });
+    dinleyici.start();
+    Scanner kullanıcı_input = new Scanner(System.in);
+    String girdi;
+    while(true){
+      girdi=kullanıcı_input.nextLine();
+      if (girdi.equals("çıkış")){
+        System.out.println("çıkış yapılıyor");
+        break;
+      }
+      else{
+        yazici.println(girdi);
+      }
+    }
 
-    String messagefromServer;
-    messagefromServer = okuyucu.readLine();
-    System.out.println("serverdan gelen mesaj:"+messagefromServer);
 
+    
     System.out.println("bağlantı koptu");
 
 
