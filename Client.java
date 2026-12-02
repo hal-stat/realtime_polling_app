@@ -39,7 +39,7 @@ public class Client {
         break;
       }
       else{
-        yazici.println(girdi);
+        yazici.println(girdi );
       }
     }
 

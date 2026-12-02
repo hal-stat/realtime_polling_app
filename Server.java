@@ -8,24 +8,31 @@ public class Server{
     System.out.println("Server başlatılıyor");
 
     try(ServerSocket serverSocket = new ServerSocket(port)){
-      System.out.println("Dinliyorum");
-      Socket socketOnay = serverSocket.accept(); 
-      System.out.println("bir client bağlandı ");
-      BufferedReader okuyucu = new BufferedReader(new InputStreamReader(socketOnay.getInputStream()));
-      PrintWriter yazici = new PrintWriter(
-        new BufferedWriter(new OutputStreamWriter(socketOnay.getOutputStream())),true
-      );
-    
-      String messagetoClient;
-      while ((messagetoClient = okuyucu.readLine()) != null){
-          System.out.println("gelen mesaj:"+messagetoClient);
-          yazici.println("Server aldı mesajı");
+      while(true){
+          System.out.println("Dinliyorum");
+          Socket socketOnay = serverSocket.accept();
 
-        }
-
-      System.out.println("client ayrıldı");
-
-
+          Thread client = new Thread(() ->{
+            try(Socket s = socketOnay){
+              BufferedReader okuyucu = new BufferedReader(new InputStreamReader(socketOnay.getInputStream()));
+              PrintWriter yazici = new PrintWriter(
+                new BufferedWriter(new OutputStreamWriter(socketOnay.getOutputStream())),true);
+              String messagetoClient;
+              yazici.println("kullanici adini giriniz");
+              String adi = okuyucu.readLine();
+              System.out.println(adi+ " bağlandı.");
+              while ((messagetoClient = okuyucu.readLine()) != null){
+              System.out.println(adi+": "+messagetoClient);
+              yazici.println("Server aldı mesajı");
+              }
+              System.out.println(adi+" ayrıldı");
+            }
+            catch(IOException e){
+              System.out.println("");
+            }
+          });
+          client.start();
+          }
     }
     
   }
