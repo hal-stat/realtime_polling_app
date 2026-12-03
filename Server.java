@@ -31,9 +31,39 @@ public class Server{
                 w.println(adi+" sohbete katıldı.");
               }
               while ((messagetoClient = okuyucu.readLine()) != null){
-                for(PrintWriter w: clientler){
+                if(messagetoClient.startsWith("/")){
+                  String[] parcalar = messagetoClient.split(" ");
+
+                  switch(parcalar[0]){
+                    case "/oy":
+                      if(parcalar.length <2){
+                        yazici.println("Kullanım: /oy <numara>");
+                        break;
+                      }
+                      try{
+                      int secim = Integer.parseInt(parcalar[1]);
+                      yazici.println("Oyun alındı: "+secim);
+                    }
+                      catch(NumberFormatException e){
+                        yazici.println("lütfen bir sayi girin. Örnek: /oy 2");
+                      }
+                      break;
+                    case "/sonuc":
+                      yazici.println("henüz sonuç yok.");
+                      break;
+                    case "/yardim":
+                      yazici.println("komutlar: /oy <numara>, /sonuc, /yardim");
+                    default:
+                      yazici.println("bilinmeyen komut. /yardim yazın");
+                  }
+                }
+                else{
+                  for(PrintWriter w: clientler){
                   w.println("["+adi+"]"+":"+messagetoClient);
                 }
+                }
+
+                
               }
               clientler.remove(yazici);
               for(PrintWriter w:clientler){
