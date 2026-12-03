@@ -21,7 +21,7 @@ public class Client {
         String messagefromServer;
         while((messagefromServer =okuyucu
           .readLine()) != null){
-          System.out.println("serverdan gelen mesaj"+messagefromServer);
+          System.out.println(messagefromServer);
         }
       }
       catch(IOException e){
