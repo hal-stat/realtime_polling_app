@@ -1,73 +1,75 @@
 # Real-time Polling App
 
-Java ile socket tabanlı, terminalde çalışan bir anket ve sohbet uygulaması. Bir server'a birden fazla client bağlanabilir. Kullanıcılar birbirleriyle anlık mesajlaşabilir ve ortak bir ankete oy verebilir.
+A terminal-based polling and chat application built with Java sockets. Multiple clients can connect to a single server, chat with each other in real time, and vote on a shared poll.
 
-Bu proje, socket'ler, thread'ler ve paylaşılan durum (state) yönetimini öğrenmek için sıfırdan yazılmış bir öğrenme projesidir.
+This is a learning project written from scratch to practice sockets, threads, and shared state management.
 
-## Özellikler
+## Features
 
-- **Çoklu client:** Server her bağlanan client için ayrı bir thread açar, aynı anda birden fazla kullanıcıya hizmet verir.
-- **Kullanıcı adı:** Bağlanan her kullanıcıdan bir ad istenir, mesajlar bu adla gösterilir.
-- **Anlık sohbet (broadcast):** Bir kullanıcının yazdığı mesaj bağlı olan herkese iletilir.
-- **Anket:** Her kullanıcı ankete bir kez oy verebilir. Oylar server'da tutulur.
-- **Event-driven client:** Client, server'dan gelen mesajları arka planda ayrı bir thread ile dinler. Kullanıcı yazarken gelen mesajlar anında ekrana düşer.
-- **Thread güvenliği:** Bağlı client listesi `CopyOnWriteArrayList` ile, oy sayımı `synchronized` metotlarla korunur.
+- **Multiple clients:** The server starts a separate thread for each connected client, so it can serve many users at the same time.
+- **Usernames:** Each user is asked for a name when they connect, and messages are shown with that name.
+- **Real-time chat (broadcast):** A message sent by one user is delivered to everyone connected.
+- **Poll:** Each user can vote once. Votes are stored on the server.
+- **Event-driven client:** The client listens for server messages on a separate background thread, so incoming messages appear instantly while the user is typing.
+- **Thread safety:** The list of connected clients uses `CopyOnWriteArrayList`, and vote counting is protected by `synchronized` methods.
 
-## Gereksinimler
+## Requirements
 
-- Java JDK 11 veya üstü
+- Java JDK 11 or later
 
-## Çalıştırma
+## Running
 
-Derle:
+Compile:
 
 ```bash
 javac *.java
 ```
 
-Server'ı başlat:
+Start the server:
 
 ```bash
 java Server
 ```
 
-Ayrı terminallerde istediğin kadar client aç:
+Open as many clients as you like, each in a separate terminal:
 
 ```bash
 java Client
 ```
 
-Client açılınca önce kullanıcı adını gir, sonra mesaj yazmaya ya da komut kullanmaya başlayabilirsin.
+When a client starts, enter a username first. Then you can send messages or use commands.
 
-Server `127.0.0.1` adresinde, `5050` portunda çalışır. Server'ı durdurmak için `Control + C`.
+The server runs on `127.0.0.1`, port `5050`. Press `Control + C` to stop it.
 
-## Komutlar
+## Commands
 
-| Komut | Açıklama |
+| Command | Description |
 |---|---|
-| `/oy <numara>` | Belirtilen seçeneğe oy verir. Örnek: `/oy 1` |
-| `/sonuc` | Güncel anket sonuçlarını gösterir |
-| `/yardim` | Komut listesini gösterir |
-| `çıkış` | Client'tan çıkar |
+| `/oy <number>` | Votes for the given option. Example: `/oy 1` |
+| `/sonuc` | Shows the current poll results |
+| `/yardim` | Shows the list of commands |
+| `çıkış` | Exits the client |
 
-`/` ile başlamayan her satır sohbet mesajı olarak herkese gönderilir.
+Any line that does not start with `/` is sent to everyone as a chat message.
 
-Anket sorusu: **En sevdiğim dil hangisi?** Seçenekler: `1) java`, `2) python`, `3) C`
+Poll question: **En sevdiğim dil hangisi?** (*Which is my favorite language?*) Options: `1) java`, `2) python`, `3) C`
 
-## Proje yapısı
+> The commands and in-app messages are in Turkish: `oy` = vote, `sonuc` = results, `yardim` = help, `çıkış` = exit.
 
-| Dosya | Görevi |
+## Project structure
+
+| File | Responsibility |
 |---|---|
-| `Server.java` | Bağlantıları kabul eder, her client için bir thread açar, komutları işler ve mesajları herkese iletir. |
-| `Client.java` | Server'a bağlanır. Ana thread klavyeden okuyup gönderir, dinleyici thread gelen mesajları ekrana yazar. |
-| `Poll.java` | Anketin sorusunu, seçeneklerini ve oylarını tutar. Oy verme kurallarını (geçerli numara, kişi başı tek oy) uygular. |
+| `Server.java` | Accepts connections, starts a thread for each client, handles commands, and broadcasts messages to everyone. |
+| `Client.java` | Connects to the server. The main thread reads from the keyboard and sends; a listener thread prints incoming messages. |
+| `Poll.java` | Holds the poll question, options, and votes. Enforces the voting rules (valid option number, one vote per user). |
 
-## Öğrendiklerim
+## What I learned
 
-- `ServerSocket` ve `Socket` ile TCP bağlantısı kurmak
-- `InputStream` / `OutputStream` katmanları: `BufferedReader`, `InputStreamReader`, `PrintWriter`
-- Checked ve unchecked exception farkı
-- Blocking çağrılar (`accept`, `readLine`, `nextLine`) ve neden thread'e ihtiyaç duyulduğu
-- Thread ve lambda ile eş zamanlı çalışma
-- Race condition ve `synchronized`, thread-safe koleksiyonlar
-- Basit bir metin protokolü tasarlamak (komutlar ve mesajlar)
+- Setting up TCP connections with `ServerSocket` and `Socket`
+- The `InputStream` / `OutputStream` layers: `BufferedReader`, `InputStreamReader`, `PrintWriter`
+- The difference between checked and unchecked exceptions
+- Blocking calls (`accept`, `readLine`, `nextLine`) and why they require threads
+- Concurrency with threads and lambdas
+- Race conditions, `synchronized`, and thread-safe collections
+- Designing a simple text protocol (commands vs. chat messages)
