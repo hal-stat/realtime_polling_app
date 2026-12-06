@@ -30,10 +30,10 @@ public class Client {
       
     });
     dinleyici.start();
-    Scanner kullanıcı_input = new Scanner(System.in);
+    Scanner kullanici_input = new Scanner(System.in);
     String girdi;
     while(true){
-      girdi=kullanıcı_input.nextLine();
+      girdi=kullanici_input.nextLine();
       if (girdi.equals("çıkış")){
         System.out.println("çıkış yapılıyor");
         break;
@@ -42,9 +42,6 @@ public class Client {
         yazici.println(girdi );
       }
     }
-
-
-    
     System.out.println("bağlantı koptu");
 
 

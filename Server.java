@@ -12,6 +12,9 @@ public class Server{
       
       List<PrintWriter> clientler = new CopyOnWriteArrayList<>();
 
+      Poll anket = new Poll("En sevdiğim dil hangisi?",new String[]{"java","python","C"});
+
+
       while(true){
           System.out.println("Dinliyorum");
           Socket socketOnay = serverSocket.accept();
@@ -26,6 +29,7 @@ public class Server{
               yazici.println("kullanici adini giriniz");
               String adi = okuyucu.readLine();
               clientler.add(yazici);
+
               System.out.println(adi+ " bağlandı.");
               for(PrintWriter w: clientler){
                 w.println(adi+" sohbete katıldı.");
@@ -42,17 +46,18 @@ public class Server{
                       }
                       try{
                       int secim = Integer.parseInt(parcalar[1]);
-                      yazici.println("Oyun alındı: "+secim);
+                      yazici.println(anket.oyVer(adi, secim));
                     }
                       catch(NumberFormatException e){
                         yazici.println("lütfen bir sayi girin. Örnek: /oy 2");
                       }
                       break;
                     case "/sonuc":
-                      yazici.println("henüz sonuç yok.");
+                      yazici.println(anket.sonuclar());
                       break;
                     case "/yardim":
                       yazici.println("komutlar: /oy <numara>, /sonuc, /yardim");
+                      break;
                     default:
                       yazici.println("bilinmeyen komut. /yardim yazın");
                   }
@@ -69,6 +74,7 @@ public class Server{
               for(PrintWriter w:clientler){
                 w.println("["+adi+"]"+":"+"ayrildi");
               }
+
             }
             catch(IOException e){
               System.out.println("Bağlantı hatası:"+e.getMessage());
